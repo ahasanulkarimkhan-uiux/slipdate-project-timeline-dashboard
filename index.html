@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1360">
+<title>Slipdate | Project Timeline Dashboard</title>
+<meta name="description" content="Can we still ship on the 20th? Slipdate is a project timeline dashboard by Ahasanul Karim Khan.">
+<meta property="og:title" content="Slipdate | Project Timeline Dashboard">
+<meta property="og:description" content="Can we still ship on the 20th?">
+<meta property="og:image" content="https://ahasanulkarimkhan-uiux.github.io/slipdate-project-timeline-dashboard/assets/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141519'/%3E%3Cpath d='M9 22V14M16 22V9M23 22v-5' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="shared/menu.css">
+<style>
+:root{--font:"Sofia Sans",system-ui,sans-serif;--cond:"Sofia Sans Condensed","Sofia Sans",sans-serif;--ink:#eef1f4;--muted:#9aa5b1;--bg:#0d1014;--panel:#161b22;--line:#252c36;--fill:#202731;--accent:#3cc6b0;--focus:#3cc6b0;--u:1;--lp-pad:18px 24px 20px;--lp-btn-ink:#062420;--lp-pick:var(--fill);--lp-tag-ink:#062420}
+body{font-size:14px}
+.app{height:100vh;min-height:760px;display:grid;grid-template-columns:232px minmax(0,1fr)}
+.rail{background:#0a0c10;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 12px;gap:4px;min-width:0;min-height:0;overflow:hidden}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;padding:0 8px 16px}
+.rail h2{font-size:13px;color:var(--muted);font-weight:600;padding:8px 10px 4px}
+.rail a,.rail .pj{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+.rail .pj span:last-child{color:var(--muted)}
+.rail .pj[aria-current]{background:var(--fill);font-weight:600;box-shadow:inset 0 0 0 1px #34404d}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:0 8px;line-height:1.3}
+.av{width:32px;height:32px;border-radius:50%;background:var(--fill);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.me small{display:block;font-size:12px;color:var(--muted)}
+main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.bar{height:56px;flex:none;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:28px;padding:0 24px;white-space:nowrap}
+.crumb{color:var(--muted)}.crumb b{color:var(--ink);font-weight:600}
+.bar nav{display:flex;align-self:stretch}
+.bar nav a{display:flex;align-items:center;padding:0 13px;color:var(--muted);border-bottom:2px solid transparent}
+.bar nav a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--accent)}
+.acts{margin-left:auto;display:flex;gap:8px}
+.btn{border-radius:8px;padding:6px 14px;font-weight:600;border:1px solid #34404d}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#062420}
+.head{display:flex;align-items:center;gap:calc(34px*var(--u));padding:calc(14px*var(--u)) calc(24px*var(--u)) calc(12px*var(--u));flex:none;white-space:nowrap}
+.title{min-width:0}
+h1{font-size:calc(24px*var(--u));font-weight:700}
+.title p{color:var(--muted);font-size:calc(14px*var(--u))}
+.status{display:inline-block;font-size:calc(13px*var(--u));font-weight:600;border-radius:calc(20px*var(--u));padding:calc(4px*var(--u)) calc(12px*var(--u));border:calc(1.5px*var(--u)) solid var(--accent);color:var(--accent);vertical-align:calc(4px*var(--u));margin-left:calc(12px*var(--u))}
+.status.bad{background:var(--ink);border-color:var(--ink);color:#0d1014}
+.stat{line-height:1.25}
+.stat small{display:block;font-size:calc(12px*var(--u));color:var(--muted)}
+.stat strong{font-size:calc(22px*var(--u));font-weight:700}
+.stats{margin-left:auto;display:flex;gap:calc(34px*var(--u))}
+.seg{border-radius:calc(8px*var(--u));padding:calc(3px*var(--u))}
+.seg button{font-size:calc(13px*var(--u));padding:calc(5px*var(--u)) calc(13px*var(--u));line-height:1.35;border-radius:calc(6px*var(--u))}
+.seg button[aria-pressed="true"]{background:#34404d}
+.panel{background:var(--panel);border-radius:10px;min-width:0;min-height:0}
+.time{flex:1;margin:0 24px;display:flex;padding:6px 0 2px;overflow:hidden}
+.low{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.85fr);gap:12px;margin:12px 24px 16px;height:248px;flex:none}
+.low>section{padding:14px 18px;display:flex;flex-direction:column;overflow:hidden}
+h3{font-size:15px}
+.ph{display:flex;align-items:baseline;gap:12px;white-space:nowrap}
+.note{font-size:12px;color:var(--muted)}
+.ph .keys{margin-left:auto;display:flex;gap:12px;font-size:12px;color:var(--muted)}
+.keys i{display:inline-block;width:14px;height:0;border-top:3px solid var(--accent);vertical-align:3px;margin-right:6px}
+.keys span+span i{border-top:2px dashed var(--muted)}
+.risks,.miles{list-style:none;margin-top:6px}
+.risks li+li,.miles li+li{border-top:1px solid var(--line)}
+.risks button{display:block;width:100%;padding:7px 0;line-height:1.35}
+.risks b{display:block;font-weight:600}
+.risks span{font-size:12px;color:var(--muted);display:block}
+.risks button[aria-pressed="true"] b{color:var(--accent)}
+.miles li{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:6.500px 0;line-height:1.4}
+.miles b{color:var(--accent);font-weight:700}
+g.row{cursor:pointer}
+dialog{margin:auto;border:1px solid #34404d;border-radius:12px;background:var(--panel);color:var(--ink);padding:22px 24px;width:min(460px,92vw)}dialog::backdrop{background:#0a0c10cc}
+dialog h2{font-size:19px;font-weight:700}dialog .to{color:var(--muted);margin:4px 0 14px}.mail{background:var(--fill);border-radius:10px;padding:14px 16px;line-height:1.55}.go{display:flex;gap:8px;margin-top:18px}.go .btn{flex:1;text-align:center;padding:9px}
+/* wall and platform displays: no sidebar, type grows with the screen */
+@media (min-width:2000px){
+ :root{--u:1.9}
+ .app{grid-template-columns:minmax(0,1fr);min-height:0}
+ .rail,.bar,.low{display:none}
+ .time{margin:0 calc(24px*var(--u)) calc(18px*var(--u));border-radius:16px}
+}
+@media (min-width:2600px){:root{--u:2.4}}
+@media (max-width:1180px){
+ .app{height:auto;grid-template-columns:minmax(0,1fr)}.rail{flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px}.rail .logo{padding:0 12px 0 0}.rail h2,.rail .me{display:none}
+ .head{flex-wrap:wrap;white-space:normal}.stats{margin-left:0}
+ .time{height:470px;flex:none}.low{grid-template-columns:minmax(0,1fr);height:auto}.low>section{height:250px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="rail">
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#3cc6b0"/><path d="M6 9h8M12 17h8" stroke="#062420" stroke-width="3" stroke-linecap="round"/></svg>Slipdate</div>
+  <h2>Projects</h2>
+  <a class="pj" href="?"><span>Payments app</span><span>54%</span></a>
+  <a class="pj" href="?project=warehouse-portal"><span>Warehouse portal</span><span>55%</span></a>
+  <a class="pj" href="?project=brand-refresh"><span>Brand refresh</span><span>90%</span></a>
+  <a class="pj" href="?project=partner-api"><span>Partner API</span><span>24%</span></a>
+  <a class="pj" href="?project=help-centre"><span>Help centre</span><span>67%</span></a>
+  <a class="pj" href="?project=data-warehouse"><span>Data warehouse</span><span>12%</span></a>
+  <div class="me"><span class="av">AK</span><span>Ahasanul<small>Project lead</small></span></div>
+</aside>
+<main>
+  <div class="bar">
+    <span class="crumb">Projects / <b>Payments app</b></span>
+    <div class="acts"><button class="btn main" id="tell">Tell the team: 3 Jan</button></div>
+  </div>
+  <div class="head">
+    <div class="title"><h1>Payments app <span class="status" id="status"></span></h1><p>Phase 2: bKash and Nagad wallet checkout. Today is Mon 14 Dec.</p></div>
+    <div class="stats">
+      <div class="stat"><small>Done, 107 of 200 points</small><strong>54%</strong></div>
+      <div class="stat"><small>Budget used</small><strong>64%</strong></div>
+      <div class="stat"><small id="rl"></small><strong id="rel"></strong></div>
+    </div>
+    <div class="seg" id="plan" role="group" aria-label="Which plan to show">
+      <button data-v="new" aria-pressed="true">Release 3 Jan</button>
+      <button data-v="old" aria-pressed="false">Published: 20 Dec</button>
+    </div>
+  </div>
+  <section class="panel time"><div class="chart" id="tl" data-label="Timeline of five workstreams with the release date"></div></section>
+  <div class="low">
+    <section class="panel">
+      <div class="ph"><h3>Burn-up</h3><span class="note">Story points</span><span class="keys"><span><i></i>Done</span><span><i></i>Scope and forecast</span></span></div>
+      <div class="chart" id="burn" data-label="Done 107 of 200 points. At 29 points a week the 62 points needed before submission are done on 29 December. Store review then takes 5 days."></div>
+      <p class="note">62 points to finish by 29 Dec, at 29 a week. Then 5 days of review.</p>
+    </section>
+    <section class="panel">
+      <div class="ph"><h3>Risks</h3><span class="note">3 open</span></div>
+      <ul class="risks">
+        <li><button data-row="1" aria-pressed="false"><b>bKash sandbox rate limit</b><span>Blocks wallet API tests. Owner: Imran</span></button></li>
+        <li><button data-row="4" aria-pressed="false"><b>Play Store review time</b><span>Allow 5 days: 29 Dec to 3 Jan</span></button></li>
+        <li><button data-row="3" aria-pressed="false"><b>A tester is on leave</b><span>22 to 26 Dec. Cover needed</span></button></li>
+      </ul>
+    </section>
+    <section class="panel">
+      <div class="ph"><h3>Next milestones</h3></div>
+      <ul class="miles" id="miles"></ul>
+    </section>
+  </div>
+</main>
+</div>
+<dialog id="ask" aria-labelledby="askH"><h2 id="askH">Publish 3 Jan and tell 5 people?</h2>
+<p class="to">Nusrat, Imran, Sadia, Tanvir, Rafiq</p>
+<div class="mail">The Payments app now goes to the store on <b>Sun 3 Jan</b>, not 20 Dec. Testing ends on 29 Dec, then the store review takes 5 days. Tanvir needs cover for the tester who is away 22 to 26 Dec.</div>
+<div class="go"><button class="btn main" id="askYes">Publish and send</button><button class="btn" id="askNo">Cancel</button></div></dialog>
+<script src="shared/base.js"></script><script src="shared/menu.js"></script>
+<script>
+const project = params.get('project');
+$('.rail a.pj[href="' + (project ? '?project=' + project : '?') + '"]').setAttribute('aria-current', 'page');
+const OTHER = {
+  'warehouse-portal': ['Warehouse portal', 55, '12 Feb', 'Rafiq', [['Shelf map', 'Design', 'Nusrat', '20 Nov', 100], ['Stock counts', 'Backend', 'Imran', '18 Dec', 80], ['Barcode scan', 'Mobile', 'Sadia', '15 Jan', 40], ['Returns desk', 'Backend', 'Imran', '29 Jan', 0], ['Pilot in Gazipur', 'Launch', 'Rafiq', '12 Feb', 0]]],
+  'brand-refresh': ['Brand refresh', 90, '21 Dec', 'Nusrat', [['Logo and colours', 'Design', 'Nusrat', '2 Nov', 100], ['Website pages', 'Design', 'Nusrat', '30 Nov', 100], ['App icons', 'Mobile', 'Sadia', '10 Dec', 100], ['Email templates', 'Design', 'Nusrat', '18 Dec', 60]]],
+  'partner-api': ['Partner API', 24, '26 Mar', 'Imran', [['Access keys', 'Backend', 'Imran', '4 Dec', 100], ['Order endpoint', 'Backend', 'Imran', '15 Jan', 20], ['Webhooks', 'Backend', 'Imran', '12 Feb', 0], ['Partner test', 'QA', 'Tanvir', '12 Mar', 0], ['Public docs', 'Launch', 'Rafiq', '26 Mar', 0]]],
+  'help-centre': ['Help centre', 67, '8 Jan', 'Rafiq', [['Forty articles', 'Launch', 'Rafiq', '4 Dec', 100], ['Search', 'Backend', 'Imran', '16 Dec', 70], ['Bangla version', 'Launch', 'Rafiq', '8 Jan', 30]]],
+  'data-warehouse': ['Data warehouse', 12, '30 Apr', 'Imran', [['Source list', 'Backend', 'Imran', '11 Dec', 60], ['First pipeline', 'Backend', 'Imran', '22 Jan', 0], ['Sales tables', 'Backend', 'Imran', '26 Feb', 0], ['Dashboards', 'Design', 'Nusrat', '9 Apr', 0], ['Hand over', 'Launch', 'Rafiq', '30 Apr', 0]]]
+}[project];
+if (OTHER) {
+  const [n, pc, rel, lead, rows] = OTHER, m = $('main');
+  $('.crumb b').textContent = n; $('.acts').remove(); [...m.children].slice(1).forEach(x => x.style.display = 'none');
+  const host = document.createElement('div'); m.append(host);
+  const MON = { Nov: 0, Dec: 30, Jan: 61, Feb: 92, Mar: 120, Apr: 151 }, late = r => { const [d, m] = r[3].split(' '); return r[4] < 100 ? Math.max(0, 44 - (MON[m] + +d)) : 0; };
+  const lateText = r => late(r) + (late(r) === 1 ? ' day late' : ' days late');
+  listPage(host, { title: n, sub: 'Led by ' + lead, figs: [[pc + '%', 'done'], [rel, 'release']], head: 'Work packages', cols: ['Package', 'Stream', 'Owner', 'Due', 'Done', ['']], rows, pick: Math.max(0, rows.findIndex(r => r[4] < 100)),
+    cell: r => ['<b>' + r[0] + '</b>', r[1], r[2], late(r) ? r[3] + ' ' + tagged(lateText(r), true) : r[3], meter(r[4]), r[4] + '%'], side: r => ({ h: r[0], p: r[1] + ' · ' + r[2], facts: [['Due', r[3]], ['Done', r[4] + '%']], note: r[4] === 100 ? 'Finished.' : late(r) ? lateText(r) + '. The packages after it wait for this one.' : r[4] ? 'In progress.' : 'Not started. It waits for the package before it.', btn: 'Ask ' + r[2] + ' for an update', done: 'Asked' }) });
+}
+// days are counted from Monday 16 November 2026
+const DATE = d => { const t = new Date(Date.UTC(2026, 10, 16 + d)); return t.getUTCDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][t.getUTCMonth()]; };
+const TODAY = 28;
+const ROWS = [
+  { name: 'Design', who: 'Nusrat', from: 0, to: 15, done: 1, label: 'Checkout screens, done', mark: [15, 'Sign-off'] },
+  { name: 'Backend', who: 'Imran', from: 6, to: 32, done: .7, label: 'Wallet API, 70%' },
+  { name: 'Mobile', who: 'Sadia', from: 14, to: 37, done: .45, label: 'Mobile build, 45%' },
+  { name: 'QA', who: 'Tanvir', from: 29, to: 43, done: 0, label: 'Regression tests', away: [36, 41] },
+  { name: 'Launch', who: 'Rafiq' }
+];
+let plan = params.get('state') === 'old' ? 'old' : 'new', picked = -1;
+
+const drawTimeline = (svg, W, H) => {
+  const zoom = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u')) || 1;
+  const wide = zoom > 1, u = wide ? zoom * .72 : 1, old = plan === 'old';
+  const end = old ? (wide ? 50 : 53) : 66;
+  const L = 130 * u, R = 16 * u, top = 36 * u, bottom = (wide && old ? 46 : 30) * u;
+  const x = d => L + (W - L - R) * d / end;
+  const rh = (H - top - bottom) / ROWS.length;
+  const bh = Math.min(34 * u, rh * .46);
+  const add = (tag, a, parent = svg) => parent.appendChild(S(tag, a));
+  const text = (tx, ty, s, o = {}, parent = svg) => add('text', { x: tx, y: ty, text: s, fill: o.fill || '#9aa5b1', 'font-weight': o.weight || 500, 'text-anchor': o.anchor || 'start', style: 'font-size:' + (o.size || 12.5) * u + 'px' + (o.cond ? ';font-family:var(--cond)' : '') }, parent);
+  text(20 * u, 22 * u, 'Workstream', { weight: 600 });
+  for (let d = 0; d < end; d += 7) {
+    add('line', { x1: x(d), x2: x(d), y1: top, y2: H - bottom, stroke: '#252c36' });
+    if (x(d) + 46 * u < W) text(x(d) + 6 * u, 22 * u, DATE(d), d === TODAY ? { fill: '#eef1f4', weight: 700 } : {});
+  }
+  ROWS.forEach((r, i) => {
+    const y = top + rh * i, row = y + rh / 2, mid = row - (r.away && !old && rh < 78 ? 10 : 0), by = mid - bh / 2;
+    const g = add('g', { class: 'row', tabindex: 0, role: 'button', 'aria-pressed': picked === i, 'aria-label': r.name + ', ' + r.who });
+    const choose = () => { picked = picked === i ? -1 : i; redraw(); sync(); };
+    g.addEventListener('click', choose);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); $$('#tl g.row')[i].focus(); } });
+    add('rect', { x: 0, y, width: W, height: rh, fill: picked === i ? '#1e2631' : 'transparent' }, g);
+    add('line', { x1: 20 * u, x2: W - R, y1: y, y2: y, stroke: '#252c36' }, g);
+    text(20 * u, row - 2 * u, r.name, { fill: '#eef1f4', size: 15, weight: 700 }, g);
+    text(20 * u, row + 15 * u, r.who, {}, g);
+    const bar = (a, b, fill, extra = {}) => add('rect', { x: x(a), y: by, width: Math.max(0, x(b) - x(a)), height: bh, rx: 6 * u, fill, ...extra }, g);
+    const inBar = (a, s, fill) => text(x(a) + 10 * u, mid + 4.500 * u, s, { fill, size: 13.500, weight: 700, cond: true }, g);
+    const diamond = (d, fill, stroke) => add('path', { d: `M${x(d)} ${mid - 10 * u}l${10 * u} ${10 * u}l${-10 * u} ${10 * u}l${-10 * u} ${-10 * u}z`, fill, stroke: stroke || 'none', 'stroke-width': 1.800 * u, 'stroke-dasharray': stroke ? `${3.500 * u} ${3 * u}` : 'none' }, g);
+    if (r.name !== 'Launch') {
+      if (r.done === 0) {
+        bar(r.from, r.to, '#161b22', { stroke: '#7d8a98', 'stroke-width': 1.200 * u, 'stroke-dasharray': `${5 * u} ${4 * u}` });
+        if (r.away) add('rect', { x: x(r.away[0]), y: by + bh + 3 * u, width: x(r.away[1]) - x(r.away[0]), height: 3 * u, fill: '#eef1f4' }, g);
+        if (r.away) text(x(old ? r.to : r.from) + (old ? 10 * u : 0), old ? mid + 4.500 * u : by + bh + 19 * u, 'One tester away 22 to 26 Dec', { size: 12 }, g);
+        inBar(old ? 34 : r.from, r.label, '#c5ced8');
+      } else {
+        bar(r.from, r.to, r.done === 1 ? '#46525f' : '#2a333f');
+        if (r.done < 1) bar(r.from, r.from + (r.to - r.from) * r.done, '#3cc6b0');
+        inBar(r.from, r.label, r.done === 1 ? '#eef1f4' : '#062420');
+      }
+      if (r.mark) { diamond(r.mark[0], '#eef1f4'); text(x(r.mark[0]) + 16 * u, mid + 4.500 * u, r.mark[1], { fill: '#eef1f4' }, g); }
+    } else if (old) {
+      diamond(34, '#eef1f4');
+      if (!wide) text(x(34) + 9 * u, by - 7 * u, 'Store release, 20 Dec', { fill: '#eef1f4', weight: 700 }, g);
+      bar(38, Math.min(49, end), '#161b22', { stroke: '#7d8a98', 'stroke-width': 1.200 * u, 'stroke-dasharray': `${5 * u} ${4 * u}` });
+      inBar(38, 'Staged rollout', '#c5ced8');
+    } else {
+      diamond(34, 'none', '#9aa5b1');
+      if (x(34) - x(TODAY) < 92 * u) text(x(34) - 9 * u, by + bh + 12 * u, 'Was 20 Dec', {}, g); else text(x(34) - 16 * u, mid + 4.500 * u, 'Was 20 Dec', { anchor: 'end' }, g);
+      add('path', { d: `M${x(34) + 14 * u} ${mid}H${x(43) - 6 * u}`, stroke: '#9aa5b1', 'stroke-width': 1.500 * u, 'stroke-dasharray': `${4 * u} ${4 * u}`, fill: 'none' }, g);
+      bar(43, 48, '#2a333f');
+      inBar(43, 'Review', '#eef1f4');
+      bar(52, 63, '#161b22', { stroke: '#7d8a98', 'stroke-width': 1.200 * u, 'stroke-dasharray': `${5 * u} ${4 * u}` });
+      inBar(52, 'Staged rollout', '#c5ced8');
+      diamond(48, '#3cc6b0');
+      text(x(48) + 9 * u, by - 7 * u, 'Store release, 3 Jan', { fill: '#3cc6b0', weight: 700, size: 13.500 }, g);
+    }
+  });
+  if (old) {
+    // the part of the work that falls after the published date
+    add('rect', { x: x(34), y: top + rh * 2 + 2, width: x(43) - x(34), height: rh * 2 - 4, fill: 'none', stroke: '#eef1f4', 'stroke-width': 2 * u, rx: 8 * u });
+    if (wide) text(x(43), top + rh * 2 - 7 * u, '9 days late', { fill: '#eef1f4', weight: 700, size: 13.500, anchor: 'end' });
+    else text(x(43) + 10 * u, top + rh * 3 + 5 * u, '9 days of testing after release', { fill: '#eef1f4', weight: 700, size: 13.500 });
+  }
+  const mark = (d, label, color) => {
+    add('line', { x1: x(d), x2: x(d), y1: top, y2: H - bottom, stroke: color, 'stroke-width': 2 * u });
+    const w = (label.length * 7 + 18) * u;
+    add('rect', { x: x(d) - w / 2, y: H - bottom + 3 * u, width: w, height: 22 * u, rx: 6 * u, fill: color });
+    text(x(d), H - bottom + 18.500 * u, label, { fill: '#062420', weight: 700, anchor: 'middle' });
+  };
+  mark(TODAY, 'Today', '#3cc6b0');
+  if (old) mark(34, '20 Dec', '#eef1f4'); else mark(48, '3 Jan', '#3cc6b0');
+};
+
+const drawBurn = (svg, W, H) => {
+  const L = 30, R = 8, T = 8, B = 20;
+  const x = d => L + (W - L - R) * d / 48, y = v => T + (H - T - B) * (1 - v / 220);
+  [0, 100, 200].forEach(v => {
+    svg.appendChild(S('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: '#252c36' }));
+    svg.appendChild(S('text', { x: 0, y: y(v) + 4, text: v, fill: '#9aa5b1' }));
+  });
+  const path = (pts, a) => svg.appendChild(S('path', { d: pts.map((p, i) => (i ? 'L' : 'M') + x(p[0]) + ' ' + y(p[1])).join(''), fill: 'none', 'stroke-width': 2, ...a }));
+  path([[0, 180], [7, 180], [14, 188], [21, 196], [28, 200], [48, 200]], { stroke: '#9aa5b1', 'stroke-dasharray': '5 4' });
+  path([[0, 14], [7, 30], [14, 50], [21, 78], [28, 107]], { stroke: '#3cc6b0', 'stroke-width': 2.500 });
+  path([[28, 107], [43, 169]], { stroke: '#3cc6b0', 'stroke-dasharray': '2 5' });
+  path([[43, 169], [48, 169]], { stroke: '#eef1f4', 'stroke-width': 3 });
+  svg.appendChild(S('circle', { cx: x(43), cy: y(169), r: 4, fill: '#3cc6b0' }));
+  svg.appendChild(S('text', { x: x(48), y: y(169) + 18, text: 'Store review', fill: '#eef1f4', 'text-anchor': 'end' }));
+  svg.appendChild(S('circle', { cx: x(28), cy: y(107), r: 4, fill: '#161b22', stroke: '#3cc6b0', 'stroke-width': 2 }));
+  [[0, '16 Nov', 'start'], [14, '30 Nov', 'middle'], [28, '14 Dec', 'middle'], [43, '29 Dec', 'end'], [48, '3 Jan', 'end']].forEach(([d, s, a]) => svg.appendChild(S('text', { x: x(d), y: H - 3, text: s, fill: '#9aa5b1', 'text-anchor': a })));
+};
+
+const redraw = chart($('#tl'), drawTimeline);
+chart($('#burn'), drawBurn);
+const sync = () => $$('.risks button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.row === picked)));
+const show = () => {
+  const old = plan === 'old';
+  $('#status').textContent = old ? 'Testing ends after release' : mem.get('published', 0) ? 'Moved by 14 days' : 'Needs to move 14 days';
+  $('#status').classList.toggle('bad', old);
+  $('#rl').textContent = old ? 'Release, not updated' : 'Release, was 20 Dec';
+  $('#rel').textContent = old ? '20 Dec' : '3 Jan';
+  $$('#plan button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === plan)));
+  $('#miles').innerHTML = (old ? [['18 Dec', 'Wallet API freeze'], ['20 Dec', 'Store release'], ['24 Dec', 'Rollout to 25%'], ['29 Dec', 'Testing ends'], ['4 Jan', 'Rollout to all users']]
+    : [['18 Dec', 'Wallet API freeze'], ['29 Dec', 'Testing ends'], ['3 Jan', 'Store release'], ['7 Jan', 'Rollout to 25%'], ['18 Jan', 'Rollout to all users']])
+    .map(m => `<li><b>${m[0]}</b><span>${m[1]}</span></li>`).join('');
+  redraw();
+};
+seg($('#plan'), v => { plan = v; show(); });
+$('.risks').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  picked = picked === +b.dataset.row ? -1 : +b.dataset.row; sync(); redraw();
+});
+let published = !!mem.get('published', 0);
+const TEAM = ROWS.map(r => r.who);
+const told = () => { if (!$('#tell')) return; $('#tell').textContent = published ? 'Published: 3 Jan, sent to 5 people · Undo' : 'Tell the team: 3 Jan'; $('#plan [data-v="old"]').textContent = published ? 'Before: 20 Dec' : 'Published: 20 Dec'; if (plan === 'old') $('#rl').textContent = published ? 'Release, before the change' : 'Release, not updated'; };
+if ($('#tell')) $('#tell').onclick = () => { if (published) { published = false; mem.set('published', 0); show(); told(); } else $('#ask').showModal(); };
+$('#askNo').onclick = () => $('#ask').close();
+$('#askYes').onclick = () => { published = true; mem.set('published', 1); $('#ask').close(); plan = 'new'; show(); told(); };
+seg($('#plan'), told);
+show(); told();
+</script>
+</body>
+</html>
